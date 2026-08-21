@@ -8,7 +8,17 @@
   <a href="https://huggingface.co/collections/tiantiaf/voxlect-mms-lid-256-688ac8b901116efa6ad5ab0f"><strong>[MMS-LID-256 Models]</strong></a> &nbsp;
 </p>
 
-#### This repo presents Voxlect, a benchmark that predict dialects and regional languages worldwide using speech foundation models. 
+#### This repo presents Voxlect, a benchmark that predicts dialects and regional languages worldwide using speech foundation models.
+
+This repository is a Hyperion-maintained fork of the original
+[Voxlect project](https://github.com/tiantiaf0627/voxlect). The fork adapts
+dependency constraints and packaging so Voxlect can coexist with the Hyperion
+toolkit. It is not an official release, endorsement, or representation of the
+original authors.
+
+The published distribution is `hyperion-voxlect`. The existing Python source
+namespace remains `src`, so existing imports such as
+`src.model.dialect.whisper_dialect` remain unchanged.
 
 We report benchmark evaluations on dialects and regional language varieties in *English, Arabic, Mandarin and Cantonese, Tibetan, Indic languages and Indian English, Thai, Spanish, French, German, Brazilian Portuguese, and Italian*. Our study used over 2 million training utterances from 30 publicly available speech corpora that are provided with dialectal (or accent) information. 
 
@@ -47,15 +57,26 @@ We observe that geographic proximity is a "main" source of confusion, while this
 
 ### Download Repo
 ```bash
-git clone git@github.com:tiantiaf0627/voxlect.git
+git clone git@github.com:hyperion-ml/voxlect.git
 ```
 
 ### Installation
 ```bash
-conda create -n voxlect python=3.8
-cd voxlect
-pip install -e .
+python -m pip install hyperion-voxlect
 ```
+
+Python 3.10 or newer is required. PyTorch and TorchAudio may need a
+platform-specific installation command for the target CPU, CUDA, or ROCm
+environment; install that build first when necessary.
+
+The package includes model architecture and adapter code only. Model weights,
+datasets, audio, caches, and other large external assets are not included.
+Model checkpoints are downloaded separately from Hugging Face; review the
+license and terms for each checkpoint and its underlying pretrained model.
+
+The relaxed dependency ranges are intentional: this fork avoids fixed CUDA,
+PyTorch, NumPy, and transitive dependency pins so it can be installed in the
+same environment as Hyperion. SpeechBrain is not required by this fork.
 
 
 ### Quick Example 1 - Whisper Large Mandarin Dialect and Cantonese Classification
@@ -213,6 +234,13 @@ Model Name  | Data  | Pre-trained Model | Use LoRa |  LoRa Rank Size  | Output |
 - Privacy-invasive applications
 - No commercial use
 
+The source code remains distributed under the complete Responsible AI Source
+Code License v1.1 (RAIL), included in `LICENSE`. The license contains specific
+use restrictions, notice requirements, and termination provisions. Read it
+before using or redistributing this software; this README does not replace the
+license. Model checkpoints, pretrained models, datasets, and external assets
+may have separate licenses and terms.
+
 #### If you like our work or use the models in your work, kindly cite the following. We appreciate your recognition!
 ```
 @article{feng2025voxlect,
@@ -222,6 +250,31 @@ Model Name  | Data  | Pre-trained Model | Use LoRa |  LoRa Rank Size  | Output |
   year={2025}
 }
 ```
+
+## Maintainer publishing setup
+
+The GitHub Actions workflow publishes only when a GitHub Release is published
+from `main`. It uses PyPI Trusted Publishing (OIDC), not a long-lived API
+token.
+
+For the first release, configure a PyPI GitHub Actions Trusted Publisher with:
+
+- PyPI project: `hyperion-voxlect`
+- Owner: `hyperion-ml`
+- Repository: `voxlect`
+- Workflow filename: `.github/workflows/python-publish.yml`
+- GitHub environment: `pypi`
+
+Create the `pypi` environment in GitHub and restrict deployment to authorized
+maintainers; required reviewers are recommended. Do not add a PyPI token
+secret. Then create a version tag and a published GitHub Release targeting
+`main`. Ordinary pushes, pull requests, and draft releases do not publish.
+
+After the workflow succeeds, verify the wheel and source archive, metadata,
+dependencies, Python requirement, and included `LICENSE` on
+[PyPI](https://pypi.org/project/hyperion-voxlect/).
+
+## Related work
 
 ```
 @article{feng2025vox,
