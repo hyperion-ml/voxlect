@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyperion-voxlect"
+version = "0.1.0"
+description = "Hyperion-maintained packaging of Voxlect dialect and regional-language models."
+authors = [
+  { name = "Tiantian Feng", email = "tiantiaf@usc.edu" },
+]
+maintainers = [
+  { name = "Hyperion ML" },
+]
+requires-python = ">=3.10"
+readme = "README.md"
+license = "LicenseRef-RAIL-1.1"
+license-files = ["LICENSE"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+]
+keywords = ["speech", "dialect", "regional languages", "Voxlect", "Hyperion"]
+dependencies = [
+  "torch>=2.4.1",
+  "torchaudio>=2.4.1",
+  "torchvision>=0.19.0",
+  "huggingface-hub>=0.31.4,<1.0",
+  "loralib>=0.1.2",
+  "numpy>=1.24.4,<2.0",
+  "sentencepiece>=0.2.0,<0.3",
+  "transformers>=4.46.3,<5",
+]
+
+[project.urls]
+Homepage = "https://github.com/hyperion-ml/voxlect"
+Repository = "https://github.com/hyperion-ml/voxlect"
+Original = "https://github.com/tiantiaf0627/voxlect"
+Paper = "https://arxiv.org/abs/2508.01691"
+Models = "https://huggingface.co/collections/tiantiaf/voxlect-whisper-small-6894ee02181dce9b012dc04b"
+Issues = "https://github.com/hyperion-ml/voxlect/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+namespaces = true
