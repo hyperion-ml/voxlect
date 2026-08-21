@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hyperion-voxlect"
-version = "0.1.0"
+version = "0.1.1"
 description = "Hyperion-maintained packaging of Voxlect dialect and regional-language models."
 authors = [
   { name = "Tiantian Feng", email = "tiantiaf@usc.edu" },
